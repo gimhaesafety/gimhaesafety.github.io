@@ -21,10 +21,6 @@ header.top .wrap{display:flex;align-items:center;gap:14px;padding-top:14px;paddi
 
 .logo small{font-size:15px;color:#d7e6e0;font-weight:600;margin-left:2px;padding-left:10px;border-left:1px solid rgba(255,255,255,.3)}
 .subt{font-size:12px;color:#b9d0c8;margin-top:4px;margin-left:48px}
-.datebar{display:flex;gap:10px;margin:16px 0}
-.datebar .d{flex:1;background:#fff;border-radius:12px;border-left:5px solid var(--yel);padding:12px 18px;font-weight:700;font-size:17px;box-shadow:0 1px 4px rgba(0,0,0,.05);display:flex;align-items:center;gap:8px}
-.datebar .d input{border:0;font:inherit;background:transparent;width:150px}
-.datebar button{background:#fff;border:0;border-radius:12px;padding:0 18px;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.05);cursor:pointer;font-family:inherit}
 .card{background:var(--card);border-radius:16px;box-shadow:0 1px 6px rgba(20,30,40,.06);padding:16px 18px}
 .sec-h{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px}
 .sec-h h2{font-size:18px;margin:0;padding-left:10px;border-left:4px solid var(--yel)}
@@ -101,14 +97,6 @@ tr.hrrow td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .mapbox.showlb .mark .lb{display:block}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:12px 18px;font-size:13px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
-.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:14px}
-@media(max-width:700px){.kpis{grid-template-columns:repeat(3,1fr)}}
-.kpi{background:#fff;border-radius:12px;padding:14px 6px;text-align:center;box-shadow:0 1px 6px rgba(20,30,40,.06);cursor:pointer;border-top:4px solid var(--blue)}
-.kpi .v{font-size:28px;font-weight:800;color:var(--deep)}
-.kpi .l{font-size:12px;color:#555;margin-top:2px}
-.kpi.red{background:#fde9ea;border-top-color:var(--red)}.kpi.red .v{color:var(--red)}
-.kpi.org{background:#fdf0de;border-top-color:var(--orange)}.kpi.org .v{color:var(--orange)}
-.kpi.pur .v{color:var(--purple)}
 .chk{margin-top:14px}
 .chk h4{margin:0 0 8px;font-size:14px}
 .chk button{width:100%;text-align:left;background:#fff8ec;border:1px solid #f6dcae;border-radius:10px;padding:10px 12px;margin-bottom:6px;font-family:inherit;font-size:13px;cursor:pointer;display:flex;justify-content:space-between}
@@ -173,19 +161,92 @@ table.t th{background:var(--soft);color:#555;position:sticky;top:0}
 .drop.on{background:var(--tint);border-color:var(--blue)}
 .gridw{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 .toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;display:none;z-index:60}
+
+/* ===== v2 layout (2026-12-09) ===== */
+header.top{background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(120deg,#0f332d 0%,#17493f 60%,#1d5a4c 100%)}
+header.top .wrap{display:block;padding-top:16px;padding-bottom:16px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.badge{background:var(--yel);color:#123b34;font-weight:900;font-size:12px;letter-spacing:1.5px;padding:5px 10px;border-radius:7px;white-space:nowrap}
+.tag2{font-size:12px;color:#cfe1da;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.theme{display:flex;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px;flex:none}
+.theme button{background:none;border:0;color:#cfe1da;font-family:inherit;font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer}
+.theme button.on{background:#fff;color:#123b34;font-weight:800}
+h1.site{margin:12px 0 2px;font-size:28px;font-weight:900;letter-spacing:-.5px;color:#fff}
+h1.site small{font-size:14px;font-weight:600;color:#b9d0c8;margin-left:8px;letter-spacing:0}
+header.top .subt{margin:0;font-size:12.5px;color:#b9d0c8}
+.datebar{display:flex;align-items:stretch;gap:8px;margin:14px 0 12px}
+.datebar .nv,.datebar .today{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:12px;font-family:inherit;cursor:pointer;flex:none}
+.datebar .nv{width:46px;font-size:22px}
+.datebar .today{padding:0 16px;font-size:14px;font-weight:700;background:rgba(246,195,67,.16);border-color:rgba(246,195,67,.45);color:var(--yel)}
+.datebar .d{flex:1;position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 12px;text-align:center;cursor:pointer;color:#fff;min-width:0}
+.datebar .d b{font-size:19px;font-weight:800}
+.datebar .d small{display:block;font-size:11.5px;color:#b9d0c8;margin-top:1px}
+.datebar .d input{position:absolute;inset:0;opacity:0;pointer-events:none;width:100%}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:0}
+.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:12px 14px;cursor:pointer;color:#fff;transition:transform .12s}
+.kpi:hover{transform:translateY(-2px)}
+.kpi .v{font-size:30px;font-weight:900;line-height:1.1}
+.kpi .l{font-size:12px;color:#cfe1da;margin-top:3px}
+.kpi.pur .v{color:#d9c8ff}
+.kpi.red.hot{background:var(--yel);border-color:var(--yel)}.kpi.red.hot .v,.kpi.red.hot .l{color:#123b34;font-weight:800}
+.kpi.org.hot{background:rgba(233,138,21,.22);border-color:rgba(246,170,70,.6)}.kpi.org.hot .v{color:#ffc977}
+.live{display:flex;align-items:center;gap:7px;font-size:12px;color:#b9d0c8;margin-top:12px}
+.live i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.7);animation:livep 2s infinite}
+@keyframes livep{70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+#v-dash{padding-top:20px}
+.tiles{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;margin-top:22px}
+@media(max-width:1000px){.tiles{grid-template-columns:1fr}}
+.tile h2{font-size:16px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tile h2 span{font-size:12px;color:var(--sub);font-weight:400}
+.cobar{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:13px;margin:7px 0}
+.cobar .bw{background:var(--soft);border-radius:6px;height:12px;overflow:hidden}.cobar .bw i{display:block;height:100%;border-radius:6px}
+.cobar b{text-align:right}
+.trend{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:18px}
+.trend .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:pointer;position:relative}
+.trend .bar{width:100%;max-width:46px;border-radius:8px 8px 3px 3px;background:#b9d6cc;position:relative}
+.trend .c.cur .bar{background:var(--blue)}
+.trend .bar em{position:absolute;top:-17px;left:0;right:0;text-align:center;font-style:normal;font-size:11px;font-weight:800;color:var(--ink)}
+.trend .x{font-size:11px;color:var(--sub);margin-top:5px;text-align:center;line-height:1.3}
+.trend .x b{display:block;color:var(--ink);font-size:11px}
+.trend .c.cur .x b{color:var(--blue)}
+nav.bottom{left:50%;right:auto;transform:translateX(-50%);bottom:8px;width:min(1100px,calc(100% - 16px));border-radius:18px;border-top:0;box-shadow:0 6px 24px rgba(0,0,0,.28);padding:7px 0 8px}
+@media(max-width:600px){h1.site{font-size:22px}h1.site small{display:block;margin:2px 0 0;font-size:12px}.tag2{display:none}.kpis{grid-template-columns:repeat(3,1fr);gap:7px}.kpi{padding:9px 10px}.kpi .v{font-size:24px}.kpi .l{font-size:11px}.datebar .nv{width:40px}.datebar .today{padding:0 12px}.theme button{padding:4px 8px}.cobar{grid-template-columns:86px 1fr 40px}nav.bottom button{min-width:0;flex:1}}
+/* 밝은 */
+body.t-light header.top{background:linear-gradient(rgba(15,107,92,.06) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(15,107,92,.06) 1px,transparent 1px) 0 0/34px 34px,#fbfcf8;color:var(--ink);border-bottom:1px solid var(--line)}
+body.t-light h1.site{color:var(--deep)}body.t-light h1.site small,body.t-light header.top .subt,body.t-light .tag2,body.t-light .live{color:var(--sub)}
+body.t-light .theme{background:var(--soft);border-color:var(--line)}body.t-light .theme button{color:var(--sub)}body.t-light .theme button.on{background:var(--deep);color:#fff}
+body.t-light .datebar .nv,body.t-light .datebar .d,body.t-light .kpi{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.05)}
+body.t-light .datebar .d small,body.t-light .kpi .l{color:var(--sub)}body.t-light .kpi .v{color:var(--deep)}body.t-light .kpi.pur .v{color:var(--purple)}
+body.t-light .datebar .today{background:#fff6dc;color:#8a6500;border-color:#f3d98b}
+body.t-light .kpi.org.hot{background:#fdf0de}body.t-light .kpi.org.hot .v{color:var(--orange)}
+/* 상황판 (어두운 화면, TV용) */
+body.t-board{--bg:#0b1a17;--card:#132a25;--ink:#e8f1ed;--sub:#93aaa2;--line:#25423b;--soft:#1a3630;--tint:#1d3d35}
+body.t-board .card,body.t-board .grp,body.t-board .weather,body.t-board .hrbox,body.t-board .blastbox,body.t-board .pill,body.t-board .sel,body.t-board .btn,body.t-board .zoom,body.t-board .bigbtn.g,body.t-board table.t,body.t-board .modal .box,body.t-board .gcard{background:var(--card);color:var(--ink);border-color:var(--line)}
+body.t-board .hritem{background:#3a1d20}body.t-board .hritem.nw{background:#1f302c}body.t-board .hritem .m,body.t-board .meta,body.t-board .weather{color:#c6d6d0}
+body.t-board .chk button{background:#2f2a1a;border-color:#5a4a20;color:var(--ink)}body.t-board .chk button.r{background:#3a1d20;border-color:#6a2a2e}
+body.t-board .grp .gh,body.t-board table.t th{background:var(--soft);color:var(--ink)}
+body.t-board .zoom{color:var(--ink)}
+body.t-board .kpi .v{font-size:34px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div><div class="logo"><span class="mk">⛑</span><span class="nm">SAFETY <span class="hl">FIRST</span></span><small>김해 사이언스파크 안전현황판</small></div>
-  <div class="subt">일반산업단지조성사업 · 확인하고, 소통하고, 다 함께 퇴근합니다</div></div>
+  <div class="hrow"><div class="brand"><span class="badge">⛑ SAFETY FIRST</span><span class="tag2">일일 안전보건 현장관리 · 김해 사이언스파크 안전현황판</span></div>
+  <div class="theme" role="group" aria-label="화면 스타일"><button data-t="" class="on">기본</button><button data-t="light">밝은</button><button data-t="board">상황판</button></div></div>
+  <h1 class="site">김해 사이언스파크<small>일반산업단지조성사업</small></h1>
+  <div class="subt">확인하고, 소통하고, 다 함께 퇴근합니다</div>
+  <div class="datebar">
+    <button class="nv" onclick="shiftDate(-1)" aria-label="전날">‹</button>
+    <div class="d" onclick="try{document.getElementById('date').showPicker()}catch(e){document.getElementById('date').focus()}"><b id="dlbl"></b> 📅<small id="dsub"></small><input type="date" id="date"><span id="dow" hidden></span></div>
+    <button class="nv" onclick="shiftDate(1)" aria-label="다음날">›</button>
+    <button class="today" onclick="shiftDate(0)">오늘</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="live"><i></i><span id="liveTxt">구글시트 연동 중</span></div>
 </div></header>
 
 <div class="wrap">
-  <div class="datebar">
-    <div class="d">📅 <input type="date" id="date"> <span id="dow"></span></div>
-    <button onclick="shiftDate(-1)">‹</button><button onclick="shiftDate(0)">오늘</button><button onclick="shiftDate(1)">›</button>
-  </div>
 
   <!-- ============ DASHBOARD ============ -->
   <section class="view on" id="v-dash">
@@ -198,7 +259,6 @@ table.t th{background:var(--soft);color:#555;position:sticky;top:0}
           <div class="mapbox" id="mapbox"><img id="mapimg"></div>
           <div class="legend" id="legend"></div>
         </div>
-        <div class="kpis" id="kpis"></div>
         <div class="chk" id="chk"></div>
         <button class="bigbtn" onclick="exportReport()">📤 일일 고위험 작업 현황 보고문 복사</button>
         <button class="bigbtn g" onclick="exportExcel()">📊 엑셀로 내보내기</button>
@@ -216,6 +276,10 @@ table.t th{background:var(--soft);color:#555;position:sticky;top:0}
         <select class="sel" id="coFilter" onchange="renderDash()"></select>
         <div id="taskList"></div>
       </div>
+    </div>
+    <div class="tiles">
+      <div class="card tile" id="coTile"></div>
+      <div class="card tile" id="trendTile"></div>
     </div>
   </section>
 
@@ -984,6 +1048,32 @@ function applyHighRisk(d){
 }
 async function loadMarks(){ try{ const r=await fetch('planmarks.json?t='+Date.now()); if(!r.ok) return; const j=await r.json(); S.marks=j.days||{}; renderDash(); }catch(e){} }
 async function loadAttJson(){ try{ const j=await fetchData('att.json'); if(!j) return; let n=0; for(const [d,v] of Object.entries(j.days||{})){ if((S.attSrc||{})[d] && !/자동/.test(S.attSrc[d]) && !/Gateware 일일 출역 \(11\/5/.test(S.attSrc[d])) continue; S.att[d]=v.rows; (S.attSrc=S.attSrc||{})[d]='Gateware 자동 ('+v.at+' 기준, 이름 일부 가림)'; n++; } if(n){ save(); renderAll(); } }catch(e){} }
+
+/* ===== v2 화면 보조 (표시 전용, 데이터 로직 변경 없음) ===== */
+(function(){ const _ra=renderAll; renderAll=function(){ _ra.apply(this,arguments); try{ uiExtras(); }catch(e){ console.warn('uiExtras',e); } }; })();
+function setTheme(t){ document.body.classList.remove('t-light','t-board'); if(t) document.body.classList.add('t-'+t); document.querySelectorAll('.theme button').forEach(b=>b.classList.toggle('on',(b.dataset.t||'')===(t||''))); try{ localStorage.setItem('sfTheme',t||''); }catch(e){} }
+document.querySelectorAll('.theme button').forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
+try{ setTheme(localStorage.getItem('sfTheme')||''); }catch(e){}
+function shortCo(c){ return String(c||'-').replace(/주식회사|㈜|\(주\)/g,'').trim(); }
+function dayAdd(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }
+function uiExtras(){
+  const d=new Date(D), W='일월화수목금토';
+  $('dlbl').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+W[d.getDay()]+')';
+  const diff=Math.round((new Date(D)-new Date(todayStr()))/864e5);
+  $('dsub').textContent= diff===0?'오늘':(diff<0? (-diff)+'일 전':diff+'일 후');
+  document.querySelectorAll('#kpis .kpi.red, #kpis .kpi.org').forEach(k=>k.classList.toggle('hot',(parseInt(k.querySelector('.v').textContent)||0)>0));
+  const a=(S.attSrc||{})[D]||'', m=a.match(/\((\d+\/\d+ \d+:\d+)/);
+  $('liveTxt').textContent='구글시트 연동 중 · 5분마다 자동 갱신'+(m?' · 출역 '+m[1]+' 기준':'')+(S.hiriskAt?' · i-safety '+String(S.hiriskAt).slice(5)+' 기준':'');
+  // 업체별 출역 인원
+  const L=attOf(D), g={}; L.forEach(r=>{ const k=shortCo(r.c); g[k]=(g[k]||0)+1; });
+  const E=Object.entries(g).sort((x,y)=>y[1]-x[1]), mx=Math.max(1,...E.map(e=>e[1]));
+  $('coTile').innerHTML='<h2>👷 업체별 출역 인원<span>Gateware · 총 '+L.length+'명</span></h2>'+(E.length? E.map(([k,v])=>{ const col=/아이파크|현대산업/.test(k)?'#0f6b5c':(coColor(k)!=='#888'?coColor(k):(S.companies.find(c=>shortCo(c.name)===k)||{}).color||'#8aa39a'); return '<div class="cobar"><span>'+esc(k)+'</span><div class="bw"><i style="width:'+(v/mx*100)+'%;background:'+col+'"></i></div><b>'+v+'명</b></div>'; }).join('') : '<div class="note">이 날짜 출역 자료가 없습니다.</div>');
+  // 최근 7일 추이
+  const days=[...Array(7)].map((_,i)=>dayAdd(D,i-6));
+  const rows=days.map(x=>({d:x, att:attOf(x).length, tk:tasksOf(x).filter(t=>t.status!=='작업취소'&&t.src!=='isafety').length, bl:(blastOf(x)||[]).reduce((s,b)=>s+(+b.holes||0),0)}));
+  const mA=Math.max(1,...rows.map(r=>r.att)), sumA=rows.reduce((s,r)=>s+r.att,0), sumT=rows.reduce((s,r)=>s+r.tk,0);
+  $('trendTile').innerHTML='<h2>📈 최근 7일 추이<span>작업 '+sumT+'건 · 연인원 '+sumA+'명</span></h2><div class="trend">'+rows.map(r=>{ const x=new Date(r.d); return '<div class="c'+(r.d===D?' cur':'')+'" title="'+r.d+' 출역 '+r.att+'명 · 작업 '+r.tk+'건'+(r.bl?' · 발파 '+r.bl+'공':'')+'" onclick="D=\''+r.d+'\';$(\'date\').value=D;renderAll();autoSync();"><div class="bar" style="height:'+Math.max(4,r.att/mA*100)+'%"><em>'+(r.att||'')+'</em></div><div class="x"><b>'+(x.getMonth()+1)+'/'+x.getDate()+' '+W[x.getDay()]+'</b>작업 '+r.tk+(r.bl?' · 💥':'')+'</div></div>'; }).join('')+'</div><div class="note" style="margin-top:8px">막대 = 출역 인원(Gateware), 💥 = 발파계획 있음. 막대를 누르면 그 날짜로 이동합니다.</div>';
+}
 $('date').value=D; renderAll(); loadWeather(); autoSync(); loadAttJson(); loadMarks(); loadLocPos(); loadBlast(); loadHR(); renderCctv();
 setInterval(loadHR, 10*60*1000);
 setInterval(loadBlast, 10*60*1000);
