@@ -1057,7 +1057,7 @@ async function loadAttJson(){ try{ const j=await fetchData('att.json'); if(!j) r
 function setTheme(t){ document.body.classList.remove('t-light','t-board'); if(t) document.body.classList.add('t-'+t); document.querySelectorAll('.theme button').forEach(b=>b.classList.toggle('on',(b.dataset.t||'')===(t||''))); try{ localStorage.setItem('sfTheme',t||''); }catch(e){} }
 document.querySelectorAll('.theme button').forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
 try{ setTheme(localStorage.getItem('sfTheme')||''); }catch(e){}
-function shortCo(c){ return String(c||'-').replace(/주식회사|㈜|\(주\)/g,'').trim(); }
+function shortCo(c){ return String(c||'-').replace(/주식회사|㈜|\(주\)/g,'').trim().replace(/^(아이파크|HDC)\s*현대산업개발$/,'IPARK현대산업개발'); }
 function dayAdd(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }
 function uiExtras(){
   const d=new Date(D), W='일월화수목금토';
@@ -1070,7 +1070,7 @@ function uiExtras(){
   // 업체별 출역 인원
   const L=attOf(D), g={}; L.forEach(r=>{ const k=shortCo(r.c); g[k]=(g[k]||0)+1; });
   const E=Object.entries(g).sort((x,y)=>y[1]-x[1]), mx=Math.max(1,...E.map(e=>e[1]));
-  $('coTile').innerHTML='<h2>👷 업체별 출역 인원<span>Gateware · 총 '+L.length+'명</span></h2>'+(E.length? E.map(([k,v])=>{ const col=/아이파크|현대산업/.test(k)?'#0f6b5c':(coColor(k)!=='#888'?coColor(k):(S.companies.find(c=>shortCo(c.name)===k)||{}).color||'#8aa39a'); return '<div class="cobar"><span>'+esc(k)+'</span><div class="bw"><i style="width:'+(v/mx*100)+'%;background:'+col+'"></i></div><b>'+v+'명</b></div>'; }).join('') : '<div class="note">이 날짜 출역 자료가 없습니다.</div>');
+  $('coTile').innerHTML='<h2>👷 업체별 출역 인원<span>Gateware · 총 '+L.length+'명</span></h2>'+(E.length? E.map(([k,v])=>{ const col=/IPARK|현대산업/.test(k)?'#0f6b5c':(coColor(k)!=='#888'?coColor(k):(S.companies.find(c=>shortCo(c.name)===k)||{}).color||'#8aa39a'); return '<div class="cobar"><span>'+esc(k)+'</span><div class="bw"><i style="width:'+(v/mx*100)+'%;background:'+col+'"></i></div><b>'+v+'명</b></div>'; }).join('') : '<div class="note">이 날짜 출역 자료가 없습니다.</div>');
   // 최근 7일 추이
   const days=[...Array(7)].map((_,i)=>dayAdd(D,i-6));
   const rows=days.map(x=>({d:x, att:attOf(x).length, tk:tasksOf(x).filter(t=>t.status!=='작업취소'&&t.src!=='isafety').length, bl:(blastOf(x)||[]).reduce((s,b)=>s+(+b.holes||0),0)}));
