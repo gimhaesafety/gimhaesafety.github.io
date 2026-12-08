@@ -228,6 +228,9 @@ body.t-board .chk button{background:#2f2a1a;border-color:#5a4a20;color:var(--ink
 body.t-board .grp .gh,body.t-board table.t th{background:var(--soft);color:var(--ink)}
 body.t-board .zoom{color:var(--ink)}
 body.t-board .kpi .v{font-size:34px}
+body.t-board .tag.eq{background:#1d3d35;color:#8fe0c8}body.t-board .tag.top{background:#3a2a10;color:#ffc977}body.t-board .tag.hr{background:#3a1d20;color:#ff9a9f}body.t-board .grp .gh .cnt{background:var(--card);color:var(--ink);border-color:var(--line)}body.t-board .legend,body.t-board .mapcard .mh{color:var(--ink)}
+.sec-h{flex-wrap:wrap;gap:6px}nav.bottom button{white-space:nowrap}
+@media(max-width:600px){nav.bottom button{font-size:11px}nav.bottom button .ic{width:40px;height:28px;font-size:17px}}
 </style>
 </head>
 <body>
@@ -1063,7 +1066,7 @@ function uiExtras(){
   $('dsub').textContent= diff===0?'오늘':(diff<0? (-diff)+'일 전':diff+'일 후');
   document.querySelectorAll('#kpis .kpi.red, #kpis .kpi.org').forEach(k=>k.classList.toggle('hot',(parseInt(k.querySelector('.v').textContent)||0)>0));
   const a=(S.attSrc||{})[D]||'', m=a.match(/\((\d+\/\d+ \d+:\d+)/);
-  $('liveTxt').textContent='구글시트 연동 중 · 5분마다 자동 갱신'+(m?' · 출역 '+m[1]+' 기준':'')+(S.hiriskAt?' · i-safety '+String(S.hiriskAt).slice(5)+' 기준':'');
+  $('liveTxt').textContent='구글시트 연동 중 · 5분마다 자동 갱신'+(m?' · 출역 '+m[1]+' 기준':'')+(S.hiriskAt?' · i-safety '+String(S.hiriskAt).slice(5).replace('-','/')+' 기준':'');
   // 업체별 출역 인원
   const L=attOf(D), g={}; L.forEach(r=>{ const k=shortCo(r.c); g[k]=(g[k]||0)+1; });
   const E=Object.entries(g).sort((x,y)=>y[1]-x[1]), mx=Math.max(1,...E.map(e=>e[1]));
