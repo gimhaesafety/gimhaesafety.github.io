@@ -5485,7 +5485,22 @@ async function doLogin(email, pw){
   const auth = await loadAuth();
   const cred = await auth.signInWithEmailAndPassword(toLoginEmail(email), pw);
   AUTH.user = cred.user;
-  AUTH.profile = await fetchProfile(cred.user.uid);
+  /* 같은 주소 탭이 여러 개 열려 있으면(오프라인 보관 탭 공유) 로그인 직후 권한이 늦게 붙어
+     permission-denied 가 날 수 있다. 잠깐 기다렸다 다시 읽고, 그래도 안 되면 새로고침한다
+     (로그인은 유지되므로 새로고침 후 바로 관리자 화면으로 이어진다). */
+  let prof = null, err = null;
+  for(let i = 0; i < 5; i++){
+    try{ try{ await cred.user.getIdToken(i > 0); }catch(_){}
+         prof = await fetchProfile(cred.user.uid); err = null; break; }
+    catch(e){ err = e; if(!/permission/i.test(String((e && (e.code || e.message)) || e))) break;
+              await new Promise(r => setTimeout(r, 600 * (i + 1))); }
+  }
+  if(err && /permission/i.test(String((err && (err.code || err.message)) || err))){
+    try{ sessionStorage.setItem("gsp_relogin", "1"); }catch(_){}
+    location.reload(); await new Promise(() => {});
+  }
+  if(err) throw err;
+  AUTH.profile = prof;
   AUTH.on = true;
   return AUTH.profile;
 }
