@@ -1281,6 +1281,9 @@ html[lang="ru"] .opts.sm .opt,html[lang="kk"] .opts.sm .opt{padding-left:6px;pad
       <div class="err" data-i18n="err.address">주소를 입력해 주세요.</div></div>
   </div>
   <div class="card"><h3 data-i18n="card.job">담당 업무</h3>
+    <div class="f"><label>고용 형태 <span class="req">*</span><span class="hint">일대장비·일일용역은 배치전건강진단 대상이 아닙니다</span></label>
+      <div class="opts grid3 sm" data-pick="workType"><button class="opt" type="button" data-v="일반">일반(상용)</button><button class="opt" type="button" data-v="일대장비">일대장비</button><button class="opt" type="button" data-v="일일용역">일일용역</button></div>
+      <div class="err">선택해 주세요.</div></div>
     <div class="f"><label data-i18n="field.trade">공종 <span class="req">*</span></label>
       <select id="trade"><option value="" data-i18n="opt.select">선택하세요</option>
         <option value="철근" data-i18n="trade.0">철근</option><option value="형틀목공" data-i18n="trade.1">형틀목공</option><option value="콘크리트타설" data-i18n="trade.2">콘크리트타설</option><option value="철골" data-i18n="trade.3">철골</option>
@@ -1368,6 +1371,7 @@ html[lang="ru"] .opts.sm .opt,html[lang="kk"] .opts.sm .opt{padding-left:6px;pad
         <div class="f" style="margin:0"><label data-i18n="field.cause">사유</label><input type="text" id="surgeryCause"></div></div>
       <div class="err" data-i18n="err.pick">선택해 주세요.</div></div></div>
   <div class="card"><h3 data-i18n="card.checkup">건강진단</h3>
+    <div class="note info hidden" id="noPreNote" style="margin:0 0 12px">일대장비·일일용역 근로자는 회사 지침상 <b>배치전건강진단 대상이 아닙니다.</b> 배치전 항목은 건너뜁니다.</div>
     <div class="f"><label data-i18n="field.checkup">받은 건강진단 <span class="req">*</span><span class="hint" data-i18n="hint.multi">중복 선택</span></label>
       <div class="opts grid3 sm" data-multi="checkup">
         <button class="opt" type="button" data-v="일반" data-i18n="opt.chk1">일반</button>
@@ -3396,7 +3400,7 @@ function paint(){
   $("#btnNext").textContent = nextLabel();
   $("#btnNext").classList.toggle("danger", step===8);
   if(step===6){ PADS.padSign.fit(); syncExtraPledges(); }
-  if(step===3){ PADS.hcSignPad.fit(); updHc(); }
+  if(step===3){ PADS.hcSignPad.fit(); updHc(); syncWorkType(); }
   if(step===7) syncPpeSigns();
   if(step===8) renderReview();
   window.scrollTo({top:0,behavior:"instant"});
@@ -3426,6 +3430,19 @@ function show(id,on){ const el=document.getElementById(id); if(el) el.classList.
 function tradeNow(){ return $("#trade").value==="기타" ? (val("tradeEtc")||"기타") : $("#trade").value; }
 function isEquipT(t){ return /건설기계|장비|중장비|굴착기|굴삭기|덤프|크레인|천공기|롤러|지게차|그레이더|살수차/.test(String(t||"")); }
 function isSignalT(t){ return /신호수|유도원|유도자|줄걸이/.test(String(t||"")); }
+function isNoPre(t){ return t==="일대장비" || t==="일일용역"; }
+function syncWorkType(){
+  const ex = isNoPre(pick.workType);
+  const n = $("#noPreNote"); if(n) n.classList.toggle("hidden", !ex);
+  const b = document.querySelector('[data-multi=checkup] .opt[data-v="배치전"]'); if(b) b.classList.toggle("hidden", ex);
+  const fp = document.querySelector('[data-pick=fitPre]'); if(fp) fp.closest(".f").classList.toggle("hidden", ex);
+  const pu = $("#preCheckupUrl"); if(pu) pu.closest(".f").classList.toggle("hidden", ex);
+  if(ex){
+    if((multi.checkup||[]).indexOf("배치전") >= 0){ multi.checkup = multi.checkup.filter(x => x !== "배치전"); if(b) b.setAttribute("aria-pressed","false"); }
+    if(pick.fitPre){ delete pick.fitPre; document.querySelectorAll('[data-pick=fitPre] .opt').forEach(o => o.setAttribute("aria-pressed","false")); }
+    if(pu) pu.value = "";
+  }
+}
 function updHc(){
   show("wHcDx", pick.hcDx==="예");
   const inj = (multi.hcInjury||[]).filter(x => x!=="없음");
@@ -3434,7 +3451,7 @@ function updHc(){
 }
 function syncExtraPledges(){
   const t = tradeNow();
-  const eq = isEquipT(t), sg = isSignalT(t);
+  const eq = isEquipT(t) || pick.workType==="일대장비", sg = isSignalT(t);
   $("#cEquip").classList.toggle("hidden", !eq);
   $("#cSignal").classList.toggle("hidden", !sg);
   if(eq) PADS.eqSignPad.fit();
@@ -3443,6 +3460,7 @@ function syncExtraPledges(){
 document.addEventListener("click", e => { if(e.target.closest('[data-multi^="hc"]')) setTimeout(updHc, 0); });
 function onPick(k,v){
   if(/^hc/.test(k)) updHc();
+  if(k==="workType") syncWorkType();
   if(k==="nation"){ show("wNation", !!v && v!=="대한민국"); $("#cInterview").classList.toggle("hidden", !v || v==="대한민국"); }
   if(k==="basicEdu"){ show("wEduY", v==="O"); show("wEduN", v==="X"); }
   if(k==="interview") show("wItv", v==="불가능");
@@ -3685,6 +3703,7 @@ function validate(){
   if(step===0){ need("company"); need("name"); }
   if(step===1){
     const b=$("#birth"); /^\d{6}$/.test(b.value.trim()) ? setErr(b.closest(".f"),false) : fail(b.closest(".f"));
+    needPick("workType",'[data-pick=workType]');
     needPick("gender",'[data-pick=gender]'); needPick("nation",'[data-pick=nation]');
     need("phone"); need("guardian"); need("address");
     const t=$("#trade"); const tf=t.closest(".f");
@@ -3863,6 +3882,7 @@ function buildRecord(){
     birth: val("birth"), gender: pick.gender||"", nation, visa: val("visa"), blood: pick.blood||"",
     phone: val("phone"), guardian: val("guardian"), address: val("address"),
     trade: ($("#trade").value==="기타" ? (val("tradeEtc")||"기타") : $("#trade").value),
+    workType: pick.workType||"",
     careerY: val("carY")||"0", careerM: val("carM")||"0",
     idPhoto: PHOTO.id||"", eduCertPhoto: PHOTO.edu||"", bpPhoto: PHOTO.bp||"",
     basicEdu: pick.basicEdu||"", eduOrg: val("eduOrg"), eduDate: val("eduDate"),
@@ -3884,7 +3904,7 @@ function buildRecord(){
          resp:(multi.hcResp||[]).slice(), circ:(multi.hcCirc||[]).slice(),
          tx:($("#wHcTx").classList.contains("on") ? (pick.hcTx||"") : ""), txName:val("hcTxName"), hospLoc:val("hcHospLoc"),
          hospName:val("hcHospName"), period:val("hcPeriod"), drug:val("hcDrug"), cured:pick.hcCured||"", sig:PADS.hcSignPad.data() },
-    equip: isEquipT(tradeNow()) ? { name:val("eqName"), carNo:val("eqCarNo"), rental:val("eqRental"), pledge:pick.eqPledge||"", sig:PADS.eqSignPad.data() } : null,
+    equip: (isEquipT(tradeNow()) || pick.workType==="일대장비") ? { name:val("eqName"), carNo:val("eqCarNo"), rental:val("eqRental"), pledge:pick.eqPledge||"", sig:PADS.eqSignPad.data() } : null,
     signal: isSignalT(tradeNow()) ? { role:val("sgRole"), method:(multi.sgMethod||[]).join(", "), pledge:pick.sgPledge||"", sig:PADS.sgSignPad.data() } : null,
     signature: PADS.padSign.data(),
     ppe:{helmet:qty("ppeHelmet"),shoes:qty("ppeShoes"),belt:qty("ppeBelt"),etc:qty("ppeEtc"),etcName:val("etcName"),
@@ -3983,7 +4003,7 @@ function renderReview(){
     tr("rv.edu","기초안전교육")+': '+(r.basicEdu==="O"?tr("opt.eduO","이수"):tr("opt.eduX","미이수"))+(r.bp.sys1 ? ' · '+tr("rv.bp","혈압")+': '+bpTxt : '')+'<br>'+
     tr("rv.disease","지병")+': '+rvVal(r.hasDisease)+' · '+tr("rv.heat","온열질환 경험")+': '+rvVal(r.heatPrev)+'<br>'+
     tr("rv.consent","동의")+': '+tr("consent.personal","개인정보")+' '+rvVal(r.consentPersonal)+' · '+tr("consent.unique","고유식별")+' '+rvVal(r.consentUnique)+' · '+tr("consent.sensitive","민감정보")+' '+rvVal(r.consentSensitive)+
-    '<br>제출 서류: 신규채용자 준수사항 · 건강사실확인서'+(isEquipT(r.trade)?' · 장비운전원 서약서':'')+(isSignalT(r.trade)?' · 신호수 서약서':'')+
+    '<br>고용 형태: '+esc(pick.workType||'-')+(isNoPre(pick.workType)?' (배치전건강진단 제외)':'')+'<br>제출 서류: 신규채용자 준수사항 · 건강사실확인서'+((isEquipT(r.trade)||pick.workType==="일대장비")?' · 장비운전원 서약서':'')+(isSignalT(r.trade)?' · 신호수 서약서':'')+
     '</div>';
 }
 
@@ -4167,6 +4187,10 @@ function fillDefault(r){
   setCell("B12", boxList(["일반","배치전","특수","의사소견서"], r.checkup, " "));
   setCell("C13", checkLine(ORIG.C13, g("fitGeneral")));
   setCell("C14", checkLine(ORIG.C14, g("fitPre")));
+  if(isNoPre(g("workType"))) setCell("C14", "해당 없음 (" + g("workType") + ", 회사 지침)");
+  { const a2 = cellOf("A2"); if(a2){ if(ORIG.A2===undefined) ORIG.A2 = a2.textContent;
+      a2.innerHTML = esc(ORIG.A2) + '<span style="float:right;font-weight:700;font-size:9.5pt;margin-right:8px">고용형태 :  '
+        + esc(boxList(["일대장비","일일용역"], g("workType"), "   ")) + '</span>'; } }
   setCell("G14", checkLine(ORIG.G14, g("vascular")));
   setCell("B15", " ① 질병명 : " + ((r.diseases||[]).join(", ") || "없음")
     + "     ② 복용약물 : " + (g("drug") || "없음")
@@ -4489,7 +4513,7 @@ async function openSheetFor(r, title){
   $("main").style.display = "none";
   document.querySelector(".admPage").style.display = "none";
   Object.keys(KIND_TAB).forEach(k => { const b = $(KIND_TAB[k]); if(b) b.setAttribute("aria-pressed", String(k==="form")); });
-  $("#tabDocEquip").classList.toggle("hidden", !(r.equip || isEquipT(r.trade)));
+  $("#tabDocEquip").classList.toggle("hidden", !(r.equip || isEquipT(r.trade) || r.workType==="일대장비"));
   $("#tabDocSignal").classList.toggle("hidden", !(r.signal || isSignalT(r.trade)));
   $("#docTabs").classList.remove("hidden");
   $$(".step").forEach(s => s.classList.remove("on"));
@@ -5134,6 +5158,7 @@ const EDIT_FIELDS = [
   { g:"소속 · 업무" },
   { k:"company",  label:"협력회사", gcOnly:true },
   { k:"trade",    label:"공종" },
+  { k:"workType", label:"고용 형태", opts:["일반","일대장비","일일용역"] },
   { k:"careerY",  label:"경력 (년)" },
   { k:"careerM",  label:"경력 (개월)" },
   { k:"prevSite", label:"직전 현장" },
