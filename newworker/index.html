@@ -3438,6 +3438,14 @@ function syncWorkType(){
   const b = document.querySelector('[data-multi=checkup] .opt[data-v="배치전"]'); if(b) b.classList.toggle("hidden", ex);
   const fp = document.querySelector('[data-pick=fitPre]'); if(fp) fp.closest(".f").classList.toggle("hidden", ex);
   const pu = $("#preCheckupUrl"); if(pu) pu.closest(".f").classList.toggle("hidden", ex);
+  /* 해당없음은 일대장비·일일용역만 고를 수 있다 (상용 근로자는 건강진단을 받아야 함) */
+  const nb = document.querySelector('[data-multi=checkup] .opt[data-v="없음"]');
+  if(nb){
+    nb.disabled = !ex; nb.style.opacity = ex ? "" : ".38"; nb.style.cursor = ex ? "" : "not-allowed";
+    nb.title = ex ? "" : "상용 근로자는 선택할 수 없습니다";
+    nb.textContent = ex ? "해당없음" : "해당없음 (일대장비·일일용역만)";
+    if(!ex && (multi.checkup||[]).indexOf("없음") >= 0){ multi.checkup = multi.checkup.filter(x => x !== "없음"); nb.setAttribute("aria-pressed","false"); }
+  }
   if(ex){
     if((multi.checkup||[]).indexOf("배치전") >= 0){ multi.checkup = multi.checkup.filter(x => x !== "배치전"); if(b) b.setAttribute("aria-pressed","false"); }
     if(pick.fitPre){ delete pick.fitPre; document.querySelectorAll('[data-pick=fitPre] .opt').forEach(o => o.setAttribute("aria-pressed","false")); }
@@ -3726,7 +3734,7 @@ function validate(){
     }
     ["injury","accident","surgery","hasDisease"].forEach(k => needPick(k,'[data-pick='+k+']'));
     const cf=$('[data-multi=checkup]').closest(".f");
-    (multi.checkup||[]).length ? setErr(cf,false) : fail(cf);
+    ((multi.checkup||[]).length && !((multi.checkup||[]).indexOf("없음")>=0 && !isNoPre(pick.workType))) ? setErr(cf,false) : fail(cf);
     needPick("hcDx",'[data-pick=hcDx]');
     if(pick.hcDx==="예" && !(multi.hcDxList||[]).length) fail($('[data-pick=hcDx]').closest(".f"));
     ["hcInjury","hcResp","hcCirc"].forEach(k => { const f=$('[data-multi='+k+']').closest(".f"); (multi[k]||[]).length ? setErr(f,false) : fail(f); });
