@@ -2025,7 +2025,14 @@ const SITE = {
   name: "김해 사이언스파크",      // 화면·안내문·양식 하단에 쓰는 현장명
   codePrefix: "GSP",                      // 관리번호 앞글자 (GSP-261010-003)
   idDomain: "hdc-ipark-gsp.site",         // 아이디 로그인에 붙는 가짜 메일 도메인
-  firebase: {},  // 비어 있으면 이 기기(브라우저)에만 저장. Firebase 연결 시 site.json 에 넣는다
+  firebase: {
+    apiKey: "AIzaSyDQUWYG-FuP6TajQFclQ7aHZO4UYiYGlQ8",
+    authDomain: "gimhaesafety.firebaseapp.com",
+    projectId: "gimhaesafety",
+    storageBucket: "gimhaesafety.firebasestorage.app",
+    messagingSenderId: "494825188744",
+    appId: "1:494825188744:web:3753a17ab69d754476de3d"
+  },  // 김해 사이언스파크 전용 Firebase (gimhaesafety)
   companies: ["IPARK현대산업개발", "삼호개발", "그린이엔지", "동림건업", "동진토건", "금솔개발", "대신측량기술"]  // 기본 협력회사 목록 (관리자 화면에서 바꾸면 그 값이 우선)
 };
 const FIREBASE_CONFIG = SITE.firebase;   // 아래 코드는 이 이름을 쓴다 (site.json 적용 시 내용이 바뀐다)
