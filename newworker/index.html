@@ -1376,7 +1376,8 @@ html[lang="ru"] .opts.sm .opt,html[lang="kk"] .opts.sm .opt{padding-left:6px;pad
       <div class="opts grid3 sm" data-multi="checkup">
         <button class="opt" type="button" data-v="일반" data-i18n="opt.chk1">일반</button>
         <button class="opt" type="button" data-v="배치전" data-i18n="opt.chk3">배치전</button><button class="opt" type="button" data-v="특수" data-i18n="opt.chk4">특수</button>
-        <button class="opt" type="button" data-v="의사소견서" data-i18n="opt.chk5">의사소견서</button></div>
+        <button class="opt" type="button" data-v="의사소견서" data-i18n="opt.chk5">의사소견서</button>
+        <button class="opt" type="button" data-v="없음">해당없음</button></div>
       <div class="err" data-i18n="err.checkup">최소 1개를 선택해 주세요.</div></div>
     <div class="f"><label data-i18n="field.fitGeneral">일반건강진단 판정</label>
       <div class="opts sm" data-pick="fitGeneral">
@@ -4184,7 +4185,7 @@ function fillDefault(r){
   setCell("F9", "근무일수: "+g("prevY")+"년/ "+g("prevM")+"개월/ "+g("prevD")+"일");
   setCell("H9", " 온열질환 증상 경험 ( "+(g("heatPrev")||" ")+" )");
   setCellC("B11", histStr(r.injury)); setCellC("G11", histStr(r.accident)); setCellC("G12", histStr(r.surgery));
-  setCell("B12", boxList(["일반","배치전","특수","의사소견서"], r.checkup, " "));
+  setCell("B12", boxList(["일반","배치전","특수","의사소견서"], r.checkup, " ") + ((r.checkup||[]).indexOf("없음")>=0 ? " ■해당없음" : ""));
   setCell("C13", checkLine(ORIG.C13, g("fitGeneral")));
   setCell("C14", checkLine(ORIG.C14, g("fitPre")));
   if(isNoPre(g("workType"))) setCell("C14", "해당 없음 (" + g("workType") + ", 회사 지침)");
